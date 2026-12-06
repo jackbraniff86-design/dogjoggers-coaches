@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DogJoggers for coaches: the coaching platform for dog runners</title>
+<meta name="description" content="A coaching platform for canicross and running-with-dogs coaches. Set sessions, see the runs, see and change the plan. Free for coaches who help us shape it.">
+<style>
+@font-face{font-family:Int;font-weight:800;src:url(assets/Inter-ExtraBold.ttf)}
+@font-face{font-family:Int;font-weight:500;src:url(assets/Inter-Medium.ttf)}
+:root{--ink:#101713;--bg:#0F1512;--paper:#F7F5EF;--or:#FF6B35;--mute:#A4AEA8;--line:#E2E5E1}
+*{box-sizing:border-box;margin:0}
+body{font:500 18px/1.5 Int,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,b{font-weight:800;letter-spacing:-.04em}
+h1{font-size:clamp(44px,8vw,92px);line-height:1.02}
+h2{font-size:clamp(32px,5vw,56px);line-height:1.05}
+h3{font-size:24px;letter-spacing:-.03em;line-height:1.15}
+p{max-width:62ch}
+a{color:inherit}
+.btn{display:inline-block;background:var(--or);color:var(--ink);border-radius:99px;padding:16px 30px;font-weight:800;letter-spacing:-.02em;font-size:20px;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff6}
+header{background:var(--bg);color:#fff;position:relative;overflow:hidden}
+header img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.14) brightness(.55)}
+header .sh{position:absolute;inset:0;background:linear-gradient(#000c,#0006 45%,#000d)}
+header .wrap{position:relative;padding-top:28px;padding-bottom:84px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:26px;letter-spacing:-.045em;margin-bottom:96px}
+.brand i{width:38px;height:46px;background:url(assets/mark-white.png) center/contain no-repeat;margin-top:-6px}
+header h1 span{color:var(--or)}
+header p{color:#D5DBD7;font-size:22px;margin:24px 0 32px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+section{padding:84px 0}
+.eyebrow{font-weight:800;color:var(--or);letter-spacing:-.01em;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:36px}
+.card{background:#fff;border-radius:28px;padding:28px}
+.card p{color:#4C5750;margin-top:8px}
+.dark{background:var(--bg);color:#fff}.dark p{color:#D5DBD7}
+.dark .card{background:#1A231E;color:#fff}.dark .card p{color:#B9C2BC}
+.orange{background:var(--or)}
+.orange h2{font-size:clamp(40px,7vw,84px)}.orange p{font-size:22px;margin-top:20px}
+.table{background:#fff;border-radius:28px;padding:6px 30px;margin-top:32px;max-width:720px}
+.table div{display:flex;justify-content:space-between;gap:24px;padding:20px 0;border-top:2px solid var(--line);font-size:20px}
+.table div:first-child{border:0}.table div.on{background:#FFD3C1;margin:0 -30px;padding:20px 30px;border-color:#FFD3C1}
+.table b{text-align:right}
+ol.steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+ol.steps li{counter-increment:s;background:#fff;border-radius:28px;padding:28px}
+ol.steps li::before{content:counter(s);display:block;font-weight:800;font-size:54px;letter-spacing:-.05em;color:var(--or);line-height:1}
+ol.steps p{color:#4C5750;margin-top:6px}
+details{border-top:2px solid var(--line);padding:20px 0;max-width:820px}details:last-of-type{border-bottom:2px solid var(--line)}
+summary{font-weight:800;font-size:22px;letter-spacing:-.03em;cursor:pointer}details p{margin-top:10px;color:#4C5750}
+.shots{display:grid;gap:64px;margin-top:44px}
+.shot{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;align-items:center}
+.shot:nth-child(even) .txt{order:2}
+.shot h3{font-size:30px}.shot p{color:#B9C2BC;margin-top:10px}
+.shot img{width:100%;display:block;border-radius:20px;box-shadow:0 0 0 1px #ffffff1f,0 24px 60px #0008}
+.shot .two{display:grid;gap:14px}
+.fine{color:var(--mute);font-size:15px;margin-top:40px}
+@media(max-width:820px){.shot{grid-template-columns:1fr}.shot:nth-child(even) .txt{order:0}}
+footer{background:var(--bg);color:var(--mute);padding:40px 0;font-size:15px}
+</style></head><body>
+
+<header>
+  <img class="ph" src="assets/hero.jpg" alt="">
+  <div class="sh"></div>
+  <div class="wrap">
+    <div class="brand"><i></i>DogJoggers</div>
+    <h1><span>Canicross coaches:</span><br>help us build your coaching platform.</h1>
+    <p>Set sessions, see how the runs went, see each runner's plan and change it. It's new, and it's free for coaches who help us shape it.</p>
+    <div class="row">
+      <a class="btn" href="https://dog-joggers.replit.app/coach/">Ask for a coach account</a>
+      <a class="btn ghost" href="#what">See what it does</a>
+    </div>
+  </div>
+</header>
+
+<section id="what"><div class="wrap">
+  <div class="eyebrow">What it does today</div>
+  <h2>One place for the runners you coach.</h2>
+  <div class="grid">
+    <div class="card"><h3>Set a session. It lands in their app.</h3><p>Write a workout once, check its shape, then send it to one runner or a whole group. On that day the app leads with yours.</p></div>
+    <div class="card"><h3>See how the run went.</h3><p>Pace, heart rate and the route for the runs they record, next to the session you set.</p></div>
+    <div class="card"><h3>See their plan, and change it.</h3><p>Runners follow a plan in the app that adapts as they train. You see it as they do. Ease or push a week, move or skip a session. Every change is logged as yours and can be undone.</p></div>
+    <div class="card"><h3>Know how the dog ran it.</h3><p>Pulling in harness, off lead, or the runner on their own. The runner chooses for each session and you see which.</p></div>
+    <div class="card"><h3>Talk in one place.</h3><p>Messages and comments sit against the session they're about. Runners get a notification when you set, change or comment.</p></div>
+    <div class="card"><h3>One link to join.</h3><p>Share your own join link. A runner taps it, agrees to what you'll see, and they're on your roster.</p></div>
+  </div>
+</div></section>
+
+<section class="dark" id="see"><div class="wrap">
+  <div class="eyebrow">See it</div>
+  <h2>What you get, on screen.</h2>
+  <div class="shots">
+    <div class="shot"><div class="txt"><h3>Build a workout by typing it.</h3><p>Reps, sets, progression runs, hills and strides. You see the shape and every step the runner will get before you save it. Each runner gets their own pace for every effort.</p></div><img src="shots/builder.jpg" alt="The workout builder: a typed session with sets and a progression, shown as a bar chart and a list of steps"></div>
+    <div class="shot"><div class="txt"><h3>See how each run went.</h3><p>Pace, heart rate and climb over the run, every kilometre, time at each effort, the route, and what the runner said about it.</p></div><img src="shots/run.jpg" alt="A run page: pace and heart rate chart, effort split, kilometre splits and the route"></div>
+    <div class="shot"><div class="txt"><h3>See if they're getting faster.</h3><p>Their fastest 1 km, 5 km and 10 km over time, with the dog and without, kept apart. And week by week, what you set against what they ran.</p></div><div class="two"><img src="shots/efforts.jpg" alt="Best efforts over 5 km, with the dog and solo, both faster than before"><img src="shots/weekly.jpg" alt="Ten weeks of minutes set against minutes run"></div></div>
+    <div class="shot"><div class="txt"><h3>Talk about the run, next to the run.</h3><p>Messages sit with the session they're about. The runner gets a notification when you set, change or comment.</p></div><img src="shots/messages.jpg" alt="Messages between a coach and a runner"></div>
+    <div class="shot"><div class="txt"><h3>Know what they're building to.</h3><p>The race, the date, the goal time and the weeks left, with the whole block laid out to race day. Ease or push a week and the runner sees it's from you.</p></div><img src="shots/plan.jpg" alt="A runner's plan: building to a 10K, eleven weeks to go, the block to race day and this week's sessions"></div>
+  </div>
+  <p class="fine">Screens show a made-up runner and dog, not a real person's data.</p>
+</div></section>
+
+<section class="dark" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Where the dog fits</div>
+  <h2>It trains the runner.<br>The dog joins by choice.</h2>
+  <p style="margin-top:20px">We don't claim a tested canicross training method, and the platform doesn't pretend to have one. You're the coach.</p>
+  <div class="grid">
+    <div class="card"><h3>The runner decides each run</h3><p>With the dog pulling, off lead, or without her. Too warm, a niggle, or a rest day for the dog is the runner's call, never the plan's.</p></div>
+    <div class="card"><h3>Hard efforts on lead go by feel</h3><p>When the dog is pulling, the fastest efforts are set by effort, not by a pace on a watch.</p></div>
+    <div class="card"><h3>Only what was measured</h3><p>Runs with the dog and runs alone are kept apart, so a pulled 5K is never compared with a solo one.</p></div>
+  </div>
+</div></section>
+
+<section class="orange"><div class="wrap">
+  <h2>It's new.<br>Tell us what's missing.</h2>
+  <p>We built it around how we coach. Now we want coaches to pull it apart, so it fits how you coach. That's the whole ask: use it with a runner, and tell us what gets in your way.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">What's free</div>
+  <h2>Free for coaches who help.</h2>
+  <div class="table">
+    <div><span>The coaching platform</span><b>Free</b></div>
+    <div><span>The DogJoggers app, for you</span><b>Free</b></div>
+    <div><span>The app, for one of your runners</span><b>Free</b></div>
+    <div class="on"><span>Each runner after that</span><b>£7.99 a month for the app</b></div>
+  </div>
+  <p style="margin-top:20px;color:#4C5750">A runner can pay for the app themselves, or you can cover it for them. What you charge for your coaching is yours to set, and yours to keep.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">How to start</div>
+  <h2>Three steps.</h2>
+  <ol class="steps">
+    <li><h3>Ask for an account</h3><p>Sign up with your name and email. We approve each coach by hand.</p></li>
+    <li><h3>Share your join link</h3><p>Send it to a runner you already coach. Your library starts with a few workouts to change or replace.</p></li>
+    <li><h3>Tell us what's missing</h3><p>Use it for a few weeks, then tell us straight. What you ask for is what we build next.</p></li>
+  </ol>
+  <div class="row" style="margin-top:36px"><a class="btn" href="https://dog-joggers.replit.app/coach/">Ask for a coach account</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Straight answers</div>
+  <h2>Before you ask.</h2>
+  <div style="margin-top:28px">
+    <details><summary>What's not there yet?</summary><p>The coach side is built for a laptop, so it's awkward on a phone. It's in English only. Paying for extra runner places by card isn't built, so we set those by hand. The workout builder handles plain sessions well and needs work on progression runs and sets of reps.</p></details>
+    <details><summary>What do my runners need?</summary><p>The DogJoggers app, on iPhone or in a web browser. They don't need a watch, though one that records heart rate tells you more.</p></details>
+    <details><summary>What can I see about a runner?</summary><p>Their plan, runs, routes, heart rate, daily check-ins and their dog's details. They agree to that when they join you, and they can leave at any time. Once they leave, you can't see them.</p></details>
+    <details><summary>Do my runners have to run with a dog?</summary><p>No. The plan trains the runner. Plenty of sessions are run alone, and a runner with no dog can use it too.</p></details>
+    <details><summary>Who's behind it?</summary><p>Jack Braniff, a running coach in Birmingham who runs with his dog, Nia.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">DogJoggers · hello@dogjoggers.co.uk</div></footer>
+</body></html>
